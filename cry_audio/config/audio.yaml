@@ -1,0 +1,16 @@
+# Parameters of the audio cry detector. Edit, then relaunch (no rebuild needed with --symlink-install).
+# The top-level key must match the node name in the launch file.
+cry_audio_detector:
+  ros__parameters:
+    audio_topic: /audio/mic_audio        # check with: ros2 topic list
+    trigger_topic: /audio/cry_detected   # the visual verifier listens here
+    score_topic: /audio/cry_score        # live crying probability, handy for tuning
+    audio_format: wave                   # audio_capture MUST be started with format:=wave
+    model_id: Marcos12886/distilhubert-finetuned-cry-detector
+    input_rate: 48000                    # must equal the sample_rate given to audio_capture
+    window_s: 3.0                        # seconds of audio per model run
+    hop_s: 1.0                           # run the model every hop_s seconds
+    energy_gate: 0.015                   # quieter than this = skip the model (laptop mic; retune on the robot)
+    threshold: 0.92                      # crying score needed to trigger
+    retrigger_s: 10.0                    # minimum seconds between two triggers
+    local_files_only: false              # true = use only the cached model (offline robot)

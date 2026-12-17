@@ -1,0 +1,26 @@
+# Parameters for the verifier node. The top-level key MUST match the node name
+# ("cry_visual_verifier") given in verifier_node.py / the launch file.
+# Change a value here, re-launch, no rebuild needed when built with --symlink-install.
+cry_visual_verifier:
+  ros__parameters:
+    image_topic: /image_raw            # check yours with: ros2 topic list
+    trigger_topic: /audio/cry_detected
+    yolo_weights: ""                   # "" = <package>/models/best.pt ; or an absolute path / NCNN folder
+    landmarker_path: ""                # "" = <package>/models/face_landmarker.task
+    window_s: 6.0
+    target_fps: 5.0                    # raise only after measuring speed on the Pi
+    cooldown_s: 10.0
+    # --- mode switch ---
+    # true  = wait for the audio trigger, then watch the camera for window_s seconds (real system)
+    # false = "semi-idle": no audio needed, watch the camera by itself at idle_fps (visual-only testing)
+    # Can also be switched live: ros2 param set /cry_visual_verifier audio_trigger false
+    audio_trigger: true
+    idle_fps: 1.0                      # semi-idle analysis rate (frames per second)
+    idle_window_s: 6.0                 # semi-idle sliding window length
+    idle_min_frames: 3                 # frames needed before semi-idle gives a verdict
+    yolo_imgsz: 320                    # must match the size you trained / exported at
+    yolo_min_conf: 0.25
+    yolo_cry_conf: 0.40
+    frame_cry_threshold: 0.30
+    min_face_fraction: 0.25
+    confirm_fraction: 0.35

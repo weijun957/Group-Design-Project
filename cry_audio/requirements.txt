@@ -1,0 +1,5 @@
+# pip packages (NOT installed by rosdep)
+torch
+transformers
+scipy
+numpy<2        # Humble's ROS packages were built against NumPy 1.x

@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>cry_audio</name>
+  <version>0.1.0</version>
+  <description>Audio first-stage infant cry detector (DistilHuBERT). Publishes /audio/cry_detected.</description>
+  <maintainer email="you@example.com">your-name</maintainer>
+  <license>MIT</license>
+
+  <depend>rclpy</depend>
+  <depend>std_msgs</depend>
+  <depend>audio_common_msgs</depend>
+  <depend>ament_index_python</depend>
+  <exec_depend>audio_capture</exec_depend>
+
+  <!-- torch, transformers, scipy and numpy are pip packages, not ROS packages: see requirements.txt -->
+
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

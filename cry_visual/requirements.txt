@@ -1,0 +1,6 @@
+# pip dependencies for the cry_visual package (NOT installed by rosdep / colcon).
+# Install them in the Python environment that runs the node (see the steps in the chat).
+ultralytics
+mediapipe
+numpy<2        # ROS 2 Humble's cv_bridge was built against NumPy 1.x; NumPy 2 can crash it
+opencv-python-headless

@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>cry_visual</name>
+  <version>0.1.0</version>
+  <description>Visual second-stage verifier: confirms or rejects an audio cry detection using a camera.</description>
+  <maintainer email="you@example.com">your-name</maintainer>
+  <license>MIT</license>
+
+  <!-- ROS packages this node needs. -->
+  <depend>rclpy</depend>
+  <depend>std_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>cv_bridge</depend>
+  <depend>ament_index_python</depend>
+
+  <!-- Only needed if you use the launch file's camera. -->
+  <exec_depend>v4l2_camera</exec_depend>
+
+  <!-- NOTE: ultralytics, mediapipe, torch and numpy are pip packages, NOT ROS packages.
+       They are not listed here; install them in the Python environment instead
+       (see requirements.txt next to this file). -->
+
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
